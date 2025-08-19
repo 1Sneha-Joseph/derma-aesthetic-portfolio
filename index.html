@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Derma Aesthetic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Enable class-based dark mode
+      theme: {
+        extend: {
+          fontFamily: {
+            'playfair': ['"Playfair Display"', 'serif'],
+            'poppins': ['Poppins', 'sans-serif'],
+            'lato': ['Lato', 'sans-serif'],
+          },
+          colors: {
+            'brand-teal': {
+              DEFAULT: '#007C91', 
+              'dark': '#005F73', 
+              'medium': '#00A693',
+              'light': '#A8E6E6', // Used for diamond outline light
+              'extralight': '#E0F7FA', // Used for plus pattern light
+              'gradient-from': '#007C91',
+              'gradient-to': '#00A693',
+            },
+            'brand-white': '#FFFFFF',
+            'brand-gray': {
+              light: '#F8F9FA', 
+              DEFAULT: '#E9ECEF',
+              dark: '#6C757D',
+            },
+            'brand-dark': { 
+              'bg': '#0D0D0D', 
+              'bg-light': '#1F2937', 
+              'text-primary': '#E5E7EB', 
+              'text-secondary': '#9CA3AF', 
+              'border': '#374151', // Used for diamond outline dark & plus pattern dark
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.7s ease-out forwards',
+            'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+            'slide-in-left': 'slideInLeft 0.7s ease-out forwards',
+            'slide-in-right': 'slideInRight 0.7s ease-out forwards',
+            'pulse-soft': 'pulseSoft 2.5s infinite ease-in-out',
+            'ripple': 'ripple 0.6s linear',
+            'ken-burns': 'kenBurns 12s ease-in-out infinite',
+            'bounce-gentle': 'bounceGentle 2.5s infinite ease-in-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: 0 },
+              '100%': { opacity: 1 },
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(30px)' }, 
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+            slideInLeft: {
+              '0%': { opacity: 0, transform: 'translateX(-40px)' }, 
+              '100%': { opacity: 1, transform: 'translateX(0)' },
+            },
+            slideInRight: {
+              '0%': { opacity: 0, transform: 'translateX(40px)' }, 
+              '100%': { opacity: 1, transform: 'translateX(0)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(0, 124, 145, 0.4)' },
+              '50%': { transform: 'scale(1.03)', boxShadow: '0 0 10px 15px rgba(0, 166, 147, 0)' },
+            },
+            ripple: {
+              'to': { transform: 'scale(4)', opacity: '0' },
+            },
+            kenBurns: {
+              '0%, 100%': { transform: 'scale(1) rotate(0deg) translate(0, 0)', opacity: 0.8 },
+              '50%': { transform: 'scale(1.1) rotate(0.5deg) translate(-2%, 1%)', opacity: 1 },
+            },
+            bounceGentle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          },
+          backgroundImage: {
+            // Diamond Outline SVG - stroke-opacity adjusted
+            'diamond-outline-light': "url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23A8E6E6' stroke-opacity='0.1' stroke-width='1' fill='none'/%3E%3C/svg%3E\")",
+            'diamond-outline-dark': "url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23374151' stroke-opacity='0.07' stroke-width='1' fill='none'/%3E%3C/svg%3E\")",
+            // Plus Pattern SVG - stroke-opacity adjusted
+            'plus-pattern-light': "url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23E0F7FA' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E\")",
+            'plus-pattern-dark': "url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23374151' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E\")",
+
+            // Layered backgrounds for default sections (Patterns first, then gradient)
+            'layered-default-light': "linear-gradient(to bottom, rgba(224,247,250,0.05), rgba(255,255,255,0), rgba(224,247,250,0.1)), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23A8E6E6' stroke-opacity='0.1' stroke-width='1' fill='none'/%3E%3C/svg%3E\"), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23E0F7FA' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E\")",
+            'layered-default-dark': "linear-gradient(to bottom, rgba(31,41,55,0.05), rgba(13,13,13,0), rgba(31,41,55,0.1)), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23374151' stroke-opacity='0.07' stroke-width='1' fill='none'/%3E%3C/svg%3E\"), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23374151' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E\")",
+            
+            // Layered backgrounds for accent sections (Patterns first, then gradient)
+            'layered-accent-light': "linear-gradient(to bottom right, rgba(224,247,250,0.8), rgba(255,255,255,0.5), rgba(168,230,230,0.4)), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23A8E6E6' stroke-opacity='0.1' stroke-width='1' fill='none'/%3E%3C/svg%3E\"), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23E0F7FA' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E\")",
+            'layered-accent-dark': "linear-gradient(to bottom right, rgba(31,41,55,0.7), rgba(13,13,13,0.6), rgba(0,95,115,0.3)), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 0 L32 16 L16 32 L0 16 Z' stroke='%23374151' stroke-opacity='0.07' stroke-width='1' fill='none'/%3E%3C/svg%3E\"), url(\"data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 8 V24 M8 16 H24' stroke='%23374151' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E\")",
+          }
+        }
+      },
+      plugins: [
+        function({ addUtilities }) {
+          addUtilities({
+            '.text-gradient': {
+              'background-clip': 'text',
+              '-webkit-background-clip': 'text',
+              'color': 'transparent',
+            },
+            '.animation-delay-200': { 'animation-delay': '0.2s' },
+            '.animation-delay-400': { 'animation-delay': '0.4s' },
+            '.animation-delay-600': { 'animation-delay': '0.6s' },
+            '.animation-delay-\[800ms\]': { 'animation-delay': '0.8s' }, // Ensure this exists for hero button
+          })
+        }
+      ],
+    }
+  </script>
+  <style>
+    /* Ensures smooth scrolling when navigating to sections via #links */
+    html {
+      scroll-behavior: smooth;
+      /* Add scroll-padding-top to account for fixed navbar height if needed */
+      /* scroll-padding-top: 80px; Example value, adjust based on your navbar height */
+    }
+    /* Light theme scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E0F7FA; /* brand-teal-extralight */
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00A693; /* brand-teal-medium */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #007C91; /* brand-teal */
+    }
+
+    /* Dark theme scrollbar */
+    html.dark ::-webkit-scrollbar-track {
+      background: #1F2937; /* brand-dark-bg-light */
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #00A693; /* brand-teal-medium - keeping teal for accent */
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: #007C91; /* brand-teal - keeping teal for accent */
+    }
+
+    .observe-fade-in { opacity: 0; transition: opacity 0.7s ease-out; }
+    .observe-fade-in.is-visible { opacity: 1; }
+    .observe-fade-in-up { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .observe-fade-in-up.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* For Hero Section Image Carousel */
+    .hero-bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 1.5s ease-in-out; /* Cross-fade transition */
+      animation: kenBurns 15s ease-in-out infinite alternate; /* Slower Ken Burns, alternate directions */
+    }
+     .hero-bg-image:nth-child(1) { animation-delay: 0s; }
+     .hero-bg-image:nth-child(2) { animation-delay: -5s; } /* Stagger animation start */
+     .hero-bg-image:nth-child(3) { animation-delay: -10s; }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react/": "https://esm.sh/react@^19.1.0/"
+  }
+}
+</script>
+<script type="module" src="index.tsx"></script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="font-poppins text-gray-700 dark:text-brand-dark-text-primary antialiased bg-brand-white dark:bg-brand-dark-bg transition-colors duration-300">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
